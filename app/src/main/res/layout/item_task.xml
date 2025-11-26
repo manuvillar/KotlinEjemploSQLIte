@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alumnos: Este layout representa UNA sola tarea en la lista.
+     El RecyclerView lo reutiliza para mostrar todas las tareas.
+     Usamos CardView para darle un aspecto de "tarjeta" con sombra -->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp">
+
+    <!-- Alumnos: LinearLayout horizontal para que todos los elementos
+         (CheckBox, TextView y Button) aparezcan en línea -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <!-- Alumnos: CheckBox para marcar la tarea como completada.
+             Más adelante podéis mejorarlo para guardar el estado en BD -->
+        <CheckBox
+            android:id="@+id/cbIsDone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"/>
+
+        <!-- Alumnos: TextView que muestra el nombre de la tarea.
+             Este ID (tvTaskName) lo usaremos en el Adapter para poner el texto.
+             layout_weight="1" hace que ocupe todo el espacio entre el CheckBox y el botón -->
+        <TextView
+            android:id="@+id/tvTaskName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Nombre de la tarea"
+            android:textSize="16sp"
+            android:textColor="@android:color/black"/>
+
+        <!-- Alumnos: ImageButton para borrar la tarea.
+             Usamos un icono de la librería de Android (@android:drawable/ic_delete).
+             Podéis cambiar el icono por uno personalizado más adelante.
+             El ID btnDelete se usará en el Adapter para detectar el clic -->
+        <ImageButton
+            android:id="@+id/btnDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/ic_delete"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Borrar tarea"
+            android:padding="8dp"/>
+
+        <!-- Nota: background="?attr/selectableItemBackgroundBorderless"
+             añade el efecto de "ripple" cuando pulsáis el botón -->
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Este es el layout principal de MainActivity.
+     Usamos un LinearLayout vertical para apilar los elementos uno debajo de otro -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- Alumnos: TextView para el título de la app.
+         Fijaos en textStyle="bold" para ponerlo en negrita -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mi Lista de Tareas"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Alumnos: Este LinearLayout horizontal agrupa el EditText y el Button
+         para que aparezcan en la misma línea (orientation="horizontal") -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <!-- Alumnos: EditText es donde el usuario escribe el nombre de la nueva tarea.
+             android:id es CRUCIAL para ViewBinding. Este ID genera etTaskName en el Binding.
+             android:hint muestra un texto de ayuda que desaparece al escribir.
+             layout_weight="1" hace que ocupe todo el espacio disponible -->
+        <EditText
+            android:id="@+id/etTaskName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Escribe una tarea..."
+            android:inputType="text"
+            android:maxLines="1"/>
+
+        <!-- Alumnos: Este es el botón para añadir la tarea.
+             El ID btnAdd se convierte en binding.btnAdd en Kotlin.
+             layout_marginStart añade espacio a la izquierda del botón -->
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Añadir"
+            android:layout_marginStart="8dp"/>
+
+    </LinearLayout>
+
+    <!-- Alumnos: RecyclerView es el componente que muestra listas eficientes.
+         Aquí mostraremos todas las tareas guardadas en SQLite.
+         android:id="@+id/rvTasks" se convierte en binding.rvTasks en el código.
+         layout_height="0dp" con layout_weight="1" hace que ocupe todo el espacio restante -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTasks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:listitem="@layout/item_task"/>
+
+    <!-- Nota: tools:listitem es solo para previsualización en el diseñador.
+         No afecta a la app en ejecución, solo muestra cómo se verá la lista -->
+
+</LinearLayout>
