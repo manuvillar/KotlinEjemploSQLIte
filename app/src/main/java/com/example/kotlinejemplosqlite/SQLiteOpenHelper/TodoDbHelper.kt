@@ -1,14 +1,21 @@
-package com.example.kotlinejemplosqlite
+package com.example.kotlinejemplosqlite.SQLiteOpenHelper
+
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
+import com.example.kotlinejemplosqlite.Task
+import com.example.kotlinejemplosqlite.TaskContract
 
 // Esta clase es el "cerebro" que gestiona la conexión con SQLite.
 // Heredamos de SQLiteOpenHelper para que Android nos ayude con la creación y versiones.
-class TodoDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME,
-    null, DATABASE_VERSION) {
+class TodoDbHelper(context: Context) : SQLiteOpenHelper(
+    context,
+    DATABASE_NAME,
+    null,
+    DATABASE_VERSION
+) {
 
     companion object {
         const val DATABASE_NAME = "TodoList.db"
@@ -40,6 +47,7 @@ class TodoDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME,
 
     // --- MÉTODOS CRUD (Create, Read, Update, Delete) PARA HACERLO FÁCIL ---
 
+    // Inserta una nueva tarea y devuelve su ID
     fun insertTask(taskName: String): Long {
         // Obtenemos la base de datos en modo escritura
         val db = this.writableDatabase
@@ -54,6 +62,7 @@ class TodoDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME,
         return db.insert(TaskContract.TaskEntry.TABLE_NAME, null, values)
     }
 
+    // Obtiene todas las tareas de la base de datos
     fun getAllTasks(): MutableList<Task> {
         val tasks = mutableListOf<Task>()
         val db = this.readableDatabase
@@ -68,18 +77,41 @@ class TodoDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME,
             val id = cursor.getLong(cursor.getColumnIndexOrThrow(BaseColumns._ID))
             val name = cursor.getString(cursor.getColumnIndexOrThrow(TaskContract.TaskEntry.COLUMN_NAME_TITLE))
             val doneInt = cursor.getInt(cursor.getColumnIndexOrThrow(TaskContract.TaskEntry.COLUMN_NAME_DONE))
-
             tasks.add(Task(id, name, doneInt == 1))
         }
+
         // ¡Siempre cerrad el cursor para liberar memoria!
         cursor.close()
         return tasks
     }
 
-    fun deleteTask(id: Long) {
+    // Elimina una tarea por su ID
+    fun deleteTask(id: Long): Int {
         val db = this.writableDatabase
+
         // whereClause: "id = ?"
         // whereArgs: arrayOf(id) -> Evita SQL Injection sustituyendo la ? por el valor
-        db.delete(TaskContract.TaskEntry.TABLE_NAME, "${BaseColumns._ID} = ?", arrayOf(id.toString()))
+        return db.delete(
+            TaskContract.TaskEntry.TABLE_NAME,
+            "${BaseColumns._ID} = ?",
+            arrayOf(id.toString())
+        )
+    }
+
+    // Actualiza el estado de una tarea (completada o no)
+    fun updateTask(task: Task): Int {
+        val db = this.writableDatabase
+
+        val values = ContentValues().apply {
+            put(TaskContract.TaskEntry.COLUMN_NAME_TITLE, task.name)
+            put(TaskContract.TaskEntry.COLUMN_NAME_DONE, if (task.isDone) 1 else 0)
+        }
+
+        return db.update(
+            TaskContract.TaskEntry.TABLE_NAME,
+            values,
+            "${BaseColumns._ID} = ?",
+            arrayOf(task.id.toString())
+        )
     }
 }
